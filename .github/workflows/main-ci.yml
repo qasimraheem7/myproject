@@ -1,0 +1,30 @@
+# Name of the workflow (appears in GitHub Actions tab)
+name: GitHub Actions Demo
+
+# Event that triggers this workflow
+on:
+  push:
+    branches:
+      - main   # Trigger when you push to main branch
+      - develop # Optional: also trigger for develop branch
+
+# Define jobs to run
+jobs:
+  explore-actions:
+    # Machine type
+    runs-on: ubuntu-latest
+
+    # Steps in this job
+    steps:
+      # 1️⃣ Checkout the repo
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      # 2️⃣ List all files
+      - name: List files in the repository
+        run: |
+          ls -la
+
+      # 3️⃣ Echo a message
+      - name: Echo a message
+        run: echo "The workflow is running on a ${{ runner.os }} server!"
