@@ -25,6 +25,12 @@ jobs:
         run: |
           ls -la
 
+      - name: Print current date
+        run: date
+
+      - name: Show Node.js version
+        run: node -v
+
       # 3️⃣ Echo a message
       - name: Echo a message
         run: echo "The workflow is running on a ${{ runner.os }} server!"
